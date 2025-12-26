@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Taxas - SumUp</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="logo.jpg" alt="Logo" class="logo">
+            <h1>Calculadora de Taxas</h1>
+            <p class="subtitle">Simule suas vendas com maquininha</p>
+        </header>
+
+        <main class="calculator">
+            <div class="form-group">
+                <label for="valorInicial">Valor Inicial</label>
+                <div class="input-wrapper">
+                    <span class="currency">R$</span>
+                    <input
+                        type="text"
+                        id="valorInicial"
+                        placeholder="0,00"
+                        inputmode="decimal"
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Repassar a taxa para o cliente?</label>
+                <div class="button-group">
+                    <button type="button" class="option-btn" data-value="nao">Não</button>
+                    <button type="button" class="option-btn active" data-value="sim">Sim</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="parcelamento">Selecione o parcelamento</label>
+                <select id="parcelamento">
+                    <option value="" data-taxa="0" selected disabled>Selecione</option>
+                    <option value="debito" data-taxa="1.9">Débito - 1.9%</option>
+                    <option value="credito1" data-taxa="4.9">Crédito 1x - 4.9%</option>
+                    <option value="credito2" data-taxa="9.8">Crédito 2x - 9.8%</option>
+                    <option value="credito3" data-taxa="11.1">Crédito 3x - 11.1%</option>
+                    <option value="credito4" data-taxa="12.5">Crédito 4x - 12.5%</option>
+                    <option value="credito5" data-taxa="13.8">Crédito 5x - 13.8%</option>
+                    <option value="credito6" data-taxa="15.1">Crédito 6x - 15.1%</option>
+                    <option value="credito7" data-taxa="16.4">Crédito 7x - 16.4%</option>
+                    <option value="credito8" data-taxa="17.7">Crédito 8x - 17.7%</option>
+                    <option value="credito9" data-taxa="19.0">Crédito 9x - 19.0%</option>
+                    <option value="credito10" data-taxa="20.1">Crédito 10x - 20.1%</option>
+                    <option value="credito11" data-taxa="21.3">Crédito 11x - 21.3%</option>
+                    <option value="credito12" data-taxa="22.4">Crédito 12x - 22.4%</option>
+                </select>
+            </div>
+
+            <div class="results">
+                <div class="result-item cliente-paga">
+                    <span class="result-label">Seu cliente paga</span>
+                    <span class="result-value" id="clientePaga">R$ 0,00</span>
+                </div>
+                <div class="result-item highlight">
+                    <span class="result-label">Você recebe</span>
+                    <span class="result-value" id="voceRecebe">R$ 0,00</span>
+                </div>
+                <div class="result-item taxa">
+                    <span class="result-label">Taxa SumUp</span>
+                    <span class="result-value" id="taxaInfo">-</span>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Simulador não oficial - Valores aproximados</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
